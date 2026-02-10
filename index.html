@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Teddy Day 🧸❤️</title>
+
+
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif}
+
+
+
+body{
+
+  height:100vh;
+
+  overflow:hidden;
+
+  background:linear-gradient(135deg,#ffb6c1,#ffd1dc);
+
+}
+
+
+
+.center{
+
+  position:fixed;
+
+  top:50%;left:50%;
+
+  transform:translate(-50%,-50%);
+
+  background:rgba(255,255,255,0.9);
+
+  padding:25px 30px;
+
+  border-radius:22px;
+
+  text-align:center;
+
+  z-index:10;
+
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+
+}
+
+
+
+.center h1{color:#e91e63;font-size:1.8rem}
+
+.center p{margin-top:6px;color:#880e4f}
+
+
+
+#countdown{margin-top:8px;font-size:1rem;color:#444}
+
+#counter{margin-top:10px;font-size:1.1rem;color:#e91e63}
+
+
+
+#hugBtn{
+
+  margin-top:15px;
+
+  padding:12px 26px;
+
+  border:none;
+
+  border-radius:999px;
+
+  background:#ff4d6d;
+
+  color:#fff;
+
+  font-size:1.1rem;
+
+  cursor:pointer;
+
+}
+
+
+
+.guard{
+
+  position:fixed;
+
+  font-size:28px;
+
+  z-index:5;
+
+}
+
+
+
+.tl{top:10px;left:10px}
+
+.tr{top:10px;right:10px}
+
+.bl{bottom:10px;left:10px}
+
+.br{bottom:10px;right:10px}
+
+
+
+.guard-text{
+
+  position:fixed;
+
+  bottom:60px;
+
+  width:100%;
+
+  text-align:center;
+
+  font-size:.95rem;
+
+  color:#555;
+
+}
+
+
+
+.fall{
+
+  position:fixed;
+
+  top:-50px;
+
+  pointer-events:none;
+
+  animation:fall linear forwards;
+
+}
+
+
+
+@keyframes fall{
+
+  to{transform:translateY(110vh) rotate(360deg);opacity:0}
+
+}
+
+
+
+.burst{
+
+  position:fixed;
+
+  animation:burst 1s ease-out forwards;
+
+  pointer-events:none;
+
+}
+
+
+
+@keyframes burst{
+
+  from{transform:scale(.5);opacity:1}
+
+  to{transform:scale(2.5);opacity:0}
+
+}
+
+
+
+#melt{
+
+  position:fixed;
+
+  inset:0;
+
+  background:rgba(255,105,180,.35);
+
+  backdrop-filter:blur(6px);
+
+  display:none;
+
+  z-index:20;
+
+}
+
+
+
+#sleep{
+
+  position:fixed;
+
+  bottom:20px;
+
+  width:100%;
+
+  text-align:center;
+
+  font-size:1rem;
+
+  color:#444;
+
+  display:none;
+
+  z-index:15;
+
+}
+
+
+
+#secret{
+
+  position:fixed;
+
+  inset:0;
+
+  background:rgba(255,192,203,.9);
+
+  display:none;
+
+  align-items:center;
+
+  justify-content:center;
+
+  font-size:1.8rem;
+
+  color:#e91e63;
+
+  z-index:30;
+
+  text-align:center;
+
+  padding:20px;
+
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="center">
+
+  <h1>Happy Teddy Day Samira 🧸❤️</h1>
+
+  <p>This teddy sends infinite hugs 🤗</p>
+
+  <div id="countdown"></div>
+
+  <div id="counter">Hugs sent to Samira: 0 🤍</div>
+
+  <button id="hugBtn">Hug 🤗</button>
+
+</div>
+
+
+
+<!-- Guards -->
+
+<div class="guard tl">🧸</div>
+
+<div class="guard tr">🧸</div>
+
+<div class="guard bl">🧸</div>
+
+<div class="guard br">🧸</div>
+
+<div class="guard-text">Protected by love 🧸🛡️</div>
+
+
+
+<div id="melt"></div>
+
+<div id="sleep">Teddy is waiting for your hug 💤</div>
+
+
+
+<div id="secret">You’re my forever teddy 🧸💋</div>
+
+
+
+<script>
+
+const symbols=["🧸","❤️","💕","💖","💝"];
+
+let hugs=0;
+
+let idleTimer;
+
+let hugClicks=0;
+
+
+
+// Rain
+
+let rainSpeed=200;
+
+function rain(){
+
+  const e=document.createElement("div");
+
+  e.className="fall";
+
+  e.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+
+  e.style.left=Math.random()*100+"vw";
+
+  e.style.fontSize=18+Math.random()*26+"px";
+
+  e.style.animationDuration=3+Math.random()*4+"s";
+
+  document.body.appendChild(e);
+
+  setTimeout(()=>e.remove(),7000);
+
+}
+
+setInterval(()=>rain(),rainSpeed);
+
+
+
+// Hug button
+
+hugBtn.onclick=()=>{
+
+  hugs++; hugClicks++;
+
+  counter.innerHTML=`Hugs sent to Samira: ${hugs} 🤍`;
+
+
+
+  if(navigator.vibrate) navigator.vibrate(200);
+
+
+
+  melt.style.display="block";
+
+  setTimeout(()=>melt.style.display="none",600);
+
+
+
+  burst(window.innerWidth/2,window.innerHeight/2);
+
+
+
+  if(hugClicks===5){
+
+    alert("Will you be my Valentine? ❤️");
+
+  }
+
+};
+
+
+
+// Burst
+
+function burst(x,y){
+
+  for(let i=0;i<8;i++){
+
+    const b=document.createElement("div");
+
+    b.className="burst";
+
+    b.innerHTML="🧸";
+
+    b.style.left=x+Math.random()*40-20+"px";
+
+    b.style.top=y+Math.random()*40-20+"px";
+
+    document.body.appendChild(b);
+
+    setTimeout(()=>b.remove(),1000);
+
+  }
+
+}
+
+
+
+// Countdown
+
+const valentine=new Date(new Date().getFullYear(),1,14);
+
+const diff=Math.ceil((valentine-new Date())/86400000);
+
+countdown.innerHTML=`Valentine in ${diff} days ❤️`;
+
+
+
+// Screenshot trap
+
+document.addEventListener("visibilitychange",()=>{
+
+  if(document.hidden){
+
+    setTimeout(()=>alert("Aww you tried to save the teddy 🧸💕"),300);
+
+  }
+
+});
+
+
+
+// Sleep mode
+
+function resetIdle(){
+
+  sleep.style.display="none";
+
+  rainSpeed=200;
+
+  clearTimeout(idleTimer);
+
+  idleTimer=setTimeout(()=>{
+
+    sleep.style.display="block";
+
+    rainSpeed=600;
+
+  },10000);
+
+}
+
+["click","touchstart","mousemove"].forEach(e=>document.addEventListener(e,resetIdle));
+
+resetIdle();
+
+
+
+// Long press secret
+
+let pressTimer;
+
+document.addEventListener("touchstart",()=>{
+
+  pressTimer=setTimeout(()=>secret.style.display="flex",800);
+
+});
+
+document.addEventListener("touchend",()=>{
+
+  clearTimeout(pressTimer);
+
+  secret.style.display="none";
+
+});
+
+</script>
+
+
+
+</body>
+
+</html>
